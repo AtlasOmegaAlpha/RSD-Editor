@@ -41,8 +41,10 @@ namespace RSD_Editor
 
         private void openButton_Click(object sender, EventArgs e)
         {
-            OpenFileDialog ofd = new OpenFileDialog();
-            ofd.Filter = "All supported files (*.rsd; *.bin; *.bin.lz)|*.rsd;*.bin;*.bin.lz|RSD files (*.rsd)|mii_rsd.bin (*.bin)|*.bin|mii_rsd.bin.lz (*.bin.lz)|*.bin.lz";
+            OpenFileDialog ofd = new()
+            {
+                Filter = "All supported files (*.rsd; *.bin; *.bin.lz)|*.rsd;*.bin;*.bin.lz|RSD files (*.rsd)|*.rsd|mii_rsd.bin (*.bin)|*.bin|mii_rsd.bin.lz (*.bin.lz)|*.bin.lz"
+            };
             if (ofd.ShowDialog() == DialogResult.OK)
                 OpenFile(ofd.FileName);
         }
